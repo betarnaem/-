@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>من سيربح الإكليل؟</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbf6ef;
+      --card: #fff8e6;
+      --accent: #b48021;
+      --muted: #5a4f3f;
+      --success: #1e8e3e;
+      --danger: #d0342a;
+      --soft: #f6efe0;
+    }
+    html {
+      font-size: 125%; /* Larger base font size for better readability */
+    }
+    body {
+      font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(135deg, #f8f4ea, #fffdf6);
+      color: var(--muted);
+      position: relative;
+    }
+    body::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background-image: url("data:image/svg+xml,<svg width='160' height='160' xmlns='http://www.w3.org/2000/svg'><g stroke-width='1.5' stroke-linecap='round'><path d='M40 30v20M30 40h20' stroke='%23b48021' fill='none'/><path d='M115 40 C 125 33, 135 33, 145 40 C 135 47, 125 47, 115 40 Z' stroke='%23b48021' fill='none'/><text x='35' y='130' font-size='24' font-family='serif' fill='%23b48021'>Α</text><text x='115' y='130' font-size='24' font-family='serif' fill='%23b48021'>Ω</text></g></svg>");
+        background-size: 160px 160px;
+        opacity: 0.06;
+        z-index: -1;
+        pointer-events: none;
+    }
+    .anim-zoom {
+      animation: zoomIn 0.36s ease;
+    }
+    @keyframes zoomIn {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .anim-glow-correct {
+      animation: glow-correct 0.8s ease-out;
+    }
+    @keyframes glow-correct {
+      0% { box-shadow: 0 0 0px rgba(30, 142, 62, 0); }
+      50% { box-shadow: 0 0 15px 3px rgba(30, 142, 62, 0.7); }
+      100% { box-shadow: 0 0 0px rgba(30, 142, 62, 0); }
+    }
+    .anim-shake-wrong {
+      animation: shake-wrong 0.6s cubic-bezier(.36,.07,.19,.97) both;
+    }
+    @keyframes shake-wrong {
+      0%, 100% { transform: translateX(0); }
+      10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+      20%, 40%, 60%, 80% { transform: translateX(5px); }
+      50% { box-shadow: 0 0 15px 3px rgba(208, 52, 42, 0.7); }
+    }
+
+    .confetti-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 16px;
+      background-color: var(--accent);
+      top: -20px;
+      opacity: 0.8;
+      animation: fall 5s linear infinite;
+    }
+    .confetti:nth-child(2n) { background-color: var(--success); width: 10px; height: 10px; }
+    .confetti:nth-child(3n) { background-color: #f6d365; } /* gold */
+    .confetti:nth-child(4n) { background-color: #4facfe; } /* blue */
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>
